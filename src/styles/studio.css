@@ -267,6 +267,34 @@ select.form-input { cursor: pointer; }
 .wechat-float-icon { font-size: 22px; position: relative; z-index: 1; }
 @media(min-width:768px) { .wechat-float-icon { font-size: 26px; } }
 
+.wechat-popup-backdrop {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(15, 23, 42, .55);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  animation: fadeIn .2s ease;
+}
+.wechat-popup {
+  position: relative; background: #fff; border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem 1.75rem; max-width: 320px; width: 100%;
+  text-align: center; box-shadow: var(--shadow-lg);
+  animation: fadeUp .25s ease;
+}
+.wechat-popup-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 32px; height: 32px; border: none; background: var(--surface-2);
+  border-radius: 50%; font-size: 22px; line-height: 1; color: var(--text-2);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .18s;
+}
+.wechat-popup-close:hover { background: var(--border); color: var(--text); }
+.wechat-popup-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.wechat-popup-sub { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 1.25rem; }
+.wechat-popup .wechat-qr { margin: 0 auto 1rem; width: 180px; height: 180px; }
+.wechat-popup-id { font-size: 14px; color: var(--text-2); }
+.wechat-popup-id strong { color: var(--text); font-weight: 700; }
+
 /* ── Pricing comparison table ── */
 .pricing-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .pricing-compare-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 14px; }

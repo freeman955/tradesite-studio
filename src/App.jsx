@@ -4,7 +4,6 @@ import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import WeChatFloat from './components/layout/WeChatFloat'
 import StickyCTA from './components/layout/StickyCTA'
-import Disclaimer from './components/layout/Disclaimer'
 import HomePage from './pages/HomePage'
 import Pricing from './components/Pricing'
 import Portfolio from './components/Portfolio'
@@ -55,9 +54,8 @@ export default function App() {
 
       <Footer onNavigate={goTo} />
 
-      <WeChatFloat onContact={() => goTo('Contact')} />
+      <WeChatFloat />
       <StickyCTA onContact={() => goTo('Contact')} />
-      <Disclaimer />
     </div>
   )
 }

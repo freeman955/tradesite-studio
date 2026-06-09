@@ -1,5 +1,6 @@
 import { PRICING_PLANS, AD_PROMO_ITEMS, OPS_SERVICES, ADDONS, ADDONS_MOBILE } from '../data/constants'
 import Reveal from './shared/Reveal'
+import Disclaimer from './layout/Disclaimer'
 
 export default function Pricing({ goTo }) {
   return (
@@ -322,6 +323,8 @@ export default function Pricing({ goTo }) {
           </Reveal>
         </div>
       </section>
+
+      <Disclaimer />
     </div>
   )
 }
