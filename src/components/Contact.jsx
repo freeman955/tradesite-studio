@@ -41,7 +41,7 @@ export default function Contact() {
 
     setSubmitting(true)
     try {
-      const response = await fetch('/', {
+      const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encodeForm({
@@ -51,10 +51,15 @@ export default function Contact() {
         }),
       })
 
-      if (!response.ok) throw new Error('submit failed')
-      setSubmitted(true)
-    } catch {
-      alert('提交失败，请直接加微信联系。')
+      if (res.ok) {
+        setSubmitted(true)
+      } else {
+        console.error('提交失败，状态码：', res.status)
+        alert(`提交失败，状态码 ${res.status}，请加微信联系。`)
+      }
+    } catch (err) {
+      console.error('网络错误：', err)
+      alert('网络错误，请加微信联系。')
     } finally {
       setSubmitting(false)
     }
